@@ -1,0 +1,40 @@
+<div class="login-page">
+
+    <div class="top-alert" *ngIf="errorMsg">
+        <div class="top-alert__content">
+            <i-lucide [img]="AlertIcon"></i-lucide>
+            <span>{{ errorMsg }}</span>
+        </div>
+    </div>
+
+    <div class="title">
+        <div class="logo">
+            <img src="/logocontroleestoque.png" alt="LOGO">
+         </div>
+        <h2 class="title-name">Controle de Estoque</h2>
+    </div>
+    <form class="form-login" (ngSubmit)="login()" autocomplete="on">
+        <h3>Bem-vindo</h3>
+        <p class="credentials">Entre com suas credenciais</p>
+        
+        <p>Usuário</p>
+        <div class="input-group">
+            <i-lucide [img]="UserIcon" class="icon"></i-lucide>
+            <input type="text" name="username" [(ngModel)]="username" placeholder="Digite seu usuário" autocomplete="username" required>
+        </div>
+
+        <p>Senha</p>
+        <div class="input-group">
+            <i-lucide [img]="LockIcon" class="icon"></i-lucide>
+            <input type="password" name="password" [(ngModel)]="password" placeholder="Digite sua senha" autocomplete="current-password" required>
+        </div>
+
+        <button class="btn-login" type="submit" [disabled]="loading">
+            <i-lucide [img]="LogInIcon" class="icon icon--btn"></i-lucide>
+            <span>{{loading ? 'Entrando...' : 'Entrar'}}</span>
+        </button>
+
+    </form>
+    
+    <p class="copy">&copy; Restaurante Kinta Kasa - Todos os direitos reservados.</p>
+</div>
