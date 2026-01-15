@@ -1,0 +1,27 @@
+<div class="row">
+    <div class="left">
+      <div class="name">{{ item.name }}</div>
+      <div class="meta">
+        <span *ngIf="item.category">{{ item.category }}</span>
+        <span class="dot" *ngIf="item.category && item.note">•</span>
+        <span *ngIf="item.note">{{ item.note }}</span>
+      </div>
+    </div>
+  
+    <div class="right">
+      <div class="qty">
+        <span class="label">Qtd</span>
+        <span class="val">{{ qtyText }}</span>
+      </div>
+  
+      <div class="min">
+        <span class="label">Mín</span>
+        <span class="val">{{ minText }}</span>
+      </div>
+  
+      <span class="pill" [ngClass]="'s-' + item.status">
+        {{ item.status }}
+      </span>
+    </div>
+  </div>
+  

@@ -1,0 +1,72 @@
+<div class="app-layout">
+    <aside class="sidebar" [class.open]="sidebarOpen">
+        <div class="logo-area">
+            <img src="/logocontroleestoque.png" alt="LOGO">
+            <div class="logo-subtitle">Controle de Estoque</div>
+
+            <button class="close-btn" (click)="closeSidebar()" aria-label="Fechar menu">
+                <i-lucide [img]="X"></i-lucide>
+            </button>
+        </div>
+
+        <nav class="menu">
+            <a routerLink="/dashboard" routerLinkActive="active" (click)="onNavClick()">
+                <i-lucide [img]="Dashboard" size="22px"></i-lucide>
+                <span>Dashboard</span>
+            </a>
+            <a routerLink="/entrada" routerLinkActive="active" (click)="onNavClick()">
+                <i-lucide [img]="PackagePlus" size="22px"></i-lucide>
+                <span>Entrada</span>
+            </a>
+            <a routerLink="/inventario" routerLinkActive="active" (click)="onNavClick()">
+                <i-lucide [img]="Clipboard" size="22px"></i-lucide>
+                <span>Inventário</span>
+            </a>
+            <a routerLink="/produtos" routerLinkActive="active" (click)="onNavClick()">
+                <i-lucide [img]="Package" size="22px"></i-lucide>
+                <span>Produtos</span>
+            </a>
+            <a routerLink="/historico" routerLinkActive="active" (click)="onNavClick()">
+                <i-lucide [img]="History" size="22px"></i-lucide>
+                <span>Histórico</span>
+            </a>
+            <a routerLink="/alertas" routerLinkActive="active" (click)="onNavClick()">
+                <i-lucide [img]="Bell" size="22px"></i-lucide>
+                <span>Alertas</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="logout" (click)="logout()">
+                <i-lucide [img]="Logout" size="18"></i-lucide>
+                <span>Sair</span>
+            </button>
+
+            <span class="footer-note">© Restaurante Kinta Kasa</span>
+        </div>
+    </aside>
+
+
+    <div class="content">
+        <header class="topbar">
+            <button class="burguer" (click)="openSidebar()" aria-label="Abrir menu">
+                <i-lucide [img]="Menu"></i-lucide>
+            </button>
+
+            <div class="topbar-text">
+                <div class="topbar-title">{{ pageTitle }}</div>
+                <div class="topbar-subtitle">{{ pageSubtitle }}</div>
+            </div>
+
+            <div class="topbar-actions">
+                <!-- Implementar depois -->
+            </div>
+        </header>
+
+        <main class="page">
+            <router-outlet></router-outlet>
+        </main>
+    </div>
+
+    <div class="overlay" *ngIf="sidebarOpen" (click)="closeSidebar()"></div>
+</div>

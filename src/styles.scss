@@ -1,6 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@700&display=swap');
 
+:root {
+    --font-title: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-text: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+h1,h2,h3,h4,h5,h6 {
+    font-family: var(--font-title);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #101828;
+    margin: 0;
+}
+
 html, body {
+    font-family: var(--font-text);
+    font-size: 14px;
+    color: #101828;
     height: 100%;
     margin: 0;
 }

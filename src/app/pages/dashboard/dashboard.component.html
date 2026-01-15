@@ -1,1 +1,52 @@
-<p>dashboard works!</p>
+<section class="page">
+    <header class="page-header">
+      <div class="titles">
+        <h1>Dashboard</h1>
+        <p>Visão rápida do estoque hoje</p>
+      </div>
+  
+      <div class="quick-actions">
+        <button class="btn" (click)="goTo('/entrada')">+ Entrada</button>
+        <button class="btn" (click)="goTo('/inventario')">Inventário</button>
+        <button class="btn btn-primary" (click)="goTo('/compras')">Sugestão de compras</button>
+      </div>
+    </header>
+  
+    <!-- Métricas -->
+    <div class="grid metrics">
+      <app-metric-card
+        *ngFor="let m of metrics"
+        [title]="m.title"
+        [value]="m.value"
+        [subtitle]="m.subtitle"
+        [variant]="m.variant">
+      </app-metric-card>
+    </div>
+  
+    <div class="grid lists">
+      <!-- Top críticos -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Top críticos</h2>
+          <a class="link" href="/alertas">Ver todos →</a>
+        </div>
+  
+        <div class="panel-body">
+          <app-item-row *ngFor="let item of criticalItems" [item]="item"></app-item-row>
+        </div>
+      </div>
+  
+      <!-- Sugestão de compras -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Sugestão de compras</h2>
+          <a class="link" href="/compras">Ver todos →</a>
+        </div>
+  
+        <div class="panel-body">
+          <app-item-row *ngFor="let item of shoppingSuggestions" [item]="item"></app-item-row>
+        </div>
+      </div>
+    </div>
+  </section>
+  

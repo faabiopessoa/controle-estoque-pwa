@@ -1,0 +1,10 @@
+<div class="card" [ngClass]="'v-' + variant">
+    <div class="top">
+        <p class="title">{{ title }}</p>
+        <span class="badge">{{ variant }}</span>
+    </div>
+
+    <div class="value">{{ value }}</div>
+
+    <p class="subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+</div>

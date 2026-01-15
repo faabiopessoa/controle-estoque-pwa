@@ -1,9 +1,26 @@
 import { Routes } from '@angular/router';
+import { MainLayoutComponent } from './layouts/main-layout/main-layout.component';
 import { LoginComponent } from './pages/login/login.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
+import { ProdutosComponent } from './pages/produtos/produtos.component';
+import { EntradaComponent } from './pages/entrada/entrada.component';
+
 export const routes: Routes = [
     { path: '', redirectTo: 'login', pathMatch: 'full'},
+
     { path: 'login', component: LoginComponent},
-    { path: 'dashboard', component: DashboardComponent},
+
+    { 
+        path: '', 
+        component: MainLayoutComponent,
+        children: [
+            { path: 'dashboard', component: DashboardComponent},
+            { path: 'produtos', component: ProdutosComponent},
+            { path: 'entrada', component: EntradaComponent},
+
+            { path: '', redirectTo: 'dashboard', pathMatch: 'full'},
+        ]
+    },
+
     { path: '**', redirectTo: 'login'}
 ];

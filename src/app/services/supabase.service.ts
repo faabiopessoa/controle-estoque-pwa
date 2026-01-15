@@ -16,6 +16,10 @@ export class SupabaseService {
     );
   }
 
+  get client(): SupabaseClient {
+    return this.supabase;
+  }
+
   signIn(username: string, password: string) {
     const email = username.includes('@') ? username : `${username}@kinta.local`;
 

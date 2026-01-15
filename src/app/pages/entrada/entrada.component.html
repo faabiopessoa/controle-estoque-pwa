@@ -1,0 +1,175 @@
+<section class="page">
+
+    <!-- Top alert -->
+    <div class="top-alert" *ngIf="errorMsg">
+      <div class="top-alert__content">
+        <i-lucide [img]="Alert"></i-lucide>
+        <span>{{ errorMsg }}</span>
+      </div>
+    </div>
+  
+    <header class="page-header">
+      <div class="title-row">
+        <div class="title-icon">
+          <i-lucide [img]="Package" size="26"></i-lucide>
+        </div>
+  
+        <div>
+          <h1>Entrada de Mercadorias</h1>
+          <p *ngIf="step === 'select-category'">
+            Selecione o setor para registrar entrada
+          </p>
+          <p *ngIf="step === 'select-product'">
+            Selecione o produto
+          </p>
+        </div>
+      </div>
+  
+      <button
+        *ngIf="step === 'select-product'"
+        class="btn-outline"
+        type="button"
+        (click)="changeCategory()"
+      >
+        <i-lucide [img]="Arrow" size="18"></i-lucide>
+        Trocar Setor
+      </button>
+    </header>
+  
+    <!-- STEP 1: categorias -->
+    <div *ngIf="step === 'select-category'" class="category-grid">
+      <button
+        class="category-card"
+        *ngFor="let c of categories"
+        (click)="selectCategory(c.key)"
+        type="button"
+      >
+        <div class="category-icon">
+          <i-lucide [img]="c.icon" size="22"></i-lucide>
+        </div>
+        <div class="category-label">{{ c.label }}</div>
+      </button>
+    </div>
+  
+    <!-- STEP 2: produtos -->
+    <div *ngIf="step === 'select-product'">
+      <div class="search-wrap">
+        <i-lucide [img]="Search" size="18"></i-lucide>
+        <input
+          class="search"
+          type="text"
+          placeholder="Buscar produto..."
+          [(ngModel)]="search"
+        />
+      </div>
+  
+      <p class="muted" *ngIf="loading">Carregando produtos...</p>
+  
+      <div class="list" *ngIf="!loading && filteredProducts.length">
+        <button
+          class="product-row"
+          *ngFor="let p of filteredProducts; trackBy: trackById"
+          (click)="openEntryModal(p)"
+          type="button"
+        >
+          <div class="row-left">
+            <div class="thumb"></div>
+  
+            <div class="info">
+              <div class="name">{{ p.name }}</div>
+              <div class="sub">
+                Estoque atual: {{ p.current_stock }} {{ p.unit }}
+              </div>
+            </div>
+          </div>
+  
+          <div class="row-right">
+            <i-lucide [img]="PlusCircle" size="20"></i-lucide>
+          </div>
+        </button>
+      </div>
+  
+      <p class="muted" *ngIf="!loading && !filteredProducts.length">
+        Nenhum produto encontrado.
+      </p>
+    </div>
+  
+    <!-- MODAL: registrar entrada -->
+    <div class="modal-overlay" *ngIf="modalOpen" (click)="onOverlayClick($event)">
+      <div class="modal-card modal-card--wide" role="dialog" aria-modal="true">
+  
+        <div class="modal-header">
+          <div>
+            <h2>Registrar Entrada</h2>
+            <p class="modal-sub" *ngIf="selectedProduct">{{ selectedProduct.name }}</p>
+          </div>
+  
+          <button class="icon-btn" type="button" (click)="closeModal()">
+            <i-lucide [img]="X" size="18"></i-lucide>
+          </button>
+        </div>
+  
+        <div class="modal-body">
+  
+          <!-- Card do Produto -->
+          <div class="product-hero" *ngIf="selectedProduct">
+            <div class="hero-left">
+              <div class="hero-thumb"></div>
+  
+              <div class="hero-info">
+                <div class="hero-name">{{ selectedProduct.name }}</div>
+                <div class="hero-sub">
+                  Estoque atual: <b>{{ selectedProduct.current_stock }} {{ selectedProduct.unit }}</b>
+                </div>
+              </div>
+            </div>
+          </div>
+  
+          <div class="divider"></div>
+  
+          <!-- Form -->
+          <div class="form-grid">
+            <div class="field full">
+              <label>Quantidade Recebida</label>
+  
+              <div class="input-with-suffix">
+                <input
+                  type="number"
+                  min="0"
+                  [(ngModel)]="entry.quantity"
+                  placeholder="0"
+                />
+                <span class="suffix" *ngIf="selectedProduct">{{ selectedProduct.unit }}</span>
+              </div>
+            </div>
+  
+            <div class="field full">
+              <label>Observação (opcional)</label>
+              <input
+                type="text"
+                [(ngModel)]="entry.note"
+                placeholder="Ex: compra fornecedor X"
+              />
+            </div>
+          </div>
+        </div>
+  
+        <div class="modal-footer">
+          <button class="btn-secondary" type="button" (click)="closeModal()">
+            Cancelar
+          </button>
+  
+          <button
+            class="btn-primary btn-primary--full"
+            type="button"
+            [disabled]="saving"
+            (click)="saveEntry()"
+          >
+            {{ saving ? 'Salvando...' : 'Registrar Entrada' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  
+  </section>
+  

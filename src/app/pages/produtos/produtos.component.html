@@ -1,0 +1,149 @@
+<section class="page">
+    <div class="top-alert" *ngIf="errorMsg">
+        <div class="top-alert__content">
+            <i-lucide [img]="Alert"></i-lucide>
+            <span>{{ errorMsg }}</span>
+        </div>
+    </div>
+
+    <header class="page-header">
+        <div class="header-left">
+            <div class="title-row">
+                <div class="title-icon">
+                    <i-lucide [img]="Package" size="28"></i-lucide>
+                </div>
+
+                <div>
+                    <h1>Produtos</h1>
+                    <p>{{ products.length }} produtos cadastrados</p>
+                </div>
+            </div>
+        </div>
+        <button class="btn-primary" (click)="openForm()">
+            + Novo Produto
+        </button>
+    </header>
+
+    <div
+  class="modal-overlay"
+  *ngIf="formOpen"
+  (click)="onOverlayClick($event)"
+>
+    <div class="modal-card" role="dialog" aria-modal="true">
+        <div class="modal-header">
+        <h2>Novo Produto</h2>
+
+        <button class="icon-btn" type="button" (click)="closeForm()">
+            <i-lucide [img]="X" size="18"></i-lucide>
+        </button>
+        </div>
+
+        <div class="modal-body">
+        <div class="form-grid">
+            <div class="field full">
+            <label>Nome do Produto</label>
+            <input
+                type="text"
+                [(ngModel)]="form.name"
+                placeholder="Ex: Arroz Branco"
+            />
+            </div>
+
+            <div class="field">
+            <label>Setor</label>
+            <select [(ngModel)]="form.category">
+                <option value="Insumos">Proteínas</option>
+                <option value="Insumos">Insumos</option>
+                <option value="Bebidas">Bebidas</option>
+                <option value="Descartáveis">Descartáveis</option>
+            </select>
+            </div>
+
+            <div class="field">
+            <label>Unidade de Medida</label>
+            <select [(ngModel)]="form.unit">
+                <option value="kg">Quilo (kg)</option>
+                <option value="un">Unidade (un)</option>
+                <option value="L">Litro (L)</option>
+            </select>
+            </div>
+
+            <div class="field full">
+            <label>Estoque mínimo</label>
+            <input type="number" min="0" [(ngModel)]="form.min_stock" />
+            </div>
+        </div>
+        </div>
+
+        <div class="modal-footer">
+        <button class="btn-secondary" type="button" (click)="closeForm()">
+            Cancelar
+        </button>
+
+        <button class="btn-primary" type="button" [disabled]="saving" (click)="save()">
+            {{ saving ? 'Salvando...' : 'Salvar' }}
+        </button>
+        </div>
+    </div>
+    </div>
+
+    <div class="category-grid">
+        <button
+            class="category-card"
+            *ngFor="let c of categories"
+            [class.active]="selectedCategory === c.key"
+            (click)="selectedCategory = c.key"
+        >
+            <div class="category-icon">
+                <i-lucide [img]="c.icon" size="22"></i-lucide>
+            </div>
+            <div class="category-label">{{ c.label }}</div>
+        </button>
+    </div>
+
+    <div class="search-wrap">
+        <input class="search" type="text" placeholder="Buscar produto..." [(ngModel)]="search" />
+    </div>
+
+    <p class="muted" *ngIf="loading">Carregando produtos...</p>
+
+    <div class="list" *ngIf="!loading && filteredProducts.length">
+        <div class="product-card" *ngFor="let p of filteredProducts">
+            <div class="product-left">
+                <div class="thumb">
+                    <i-lucide [img]="Image" size="20"></i-lucide>
+                </div>
+
+                <div class="info">
+                    <div class="name-row">
+                        <div class="name">{{ p.name }}</div>
+                        <span class="tag">{{ p.category || 'Sem categoria' }}</span>
+                    </div>
+
+                    <div class="meta">
+                        <span>Min: {{ p.min_stock }} {{ p.unit }}</span>
+                        <span class="dot">•</span>
+                        <span class="status" [class]="'s-' + getStockTone(p)">
+                            {{ getStockTone(p) === 'critical' ? 'Crítico' : (getStockTone(p) === 'warning' ? 'Atenção' : 'OK') }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-right">
+                <div class="qty-badge" [class]="'q-' + getStockTone(p)">
+                    {{ p.current_stock }} {{ p.unit }}
+                </div>
+
+                <div class="actions">
+                    <button class="btn-outline" (click)="editProduct(p)">Editar</button>
+                    <button class="btn-outline" (click)="openHistory(p)">Histórico</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p class="muted" *ngIf="!loading && !filteredProducts.length">
+        Nenhum produto encontrado.
+    </p>
+</section>
