@@ -4,6 +4,7 @@ import { LoginComponent } from './pages/login/login.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { ProdutosComponent } from './pages/produtos/produtos.component';
 import { EntradaComponent } from './pages/entrada/entrada.component';
+import { InventarioComponent } from './pages/inventario/inventario.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'login', pathMatch: 'full'},
@@ -17,6 +18,7 @@ export const routes: Routes = [
             { path: 'dashboard', component: DashboardComponent},
             { path: 'produtos', component: ProdutosComponent},
             { path: 'entrada', component: EntradaComponent},
+            { path: 'inventario', component: InventarioComponent},
 
             { path: '', redirectTo: 'dashboard', pathMatch: 'full'},
         ]

@@ -89,9 +89,14 @@
         </button>
       </div>
   
-      <p class="muted" *ngIf="!loading && !filteredProducts.length">
-        Nenhum produto encontrado.
-      </p>
+      <div class="empty-state" *ngIf="!loading && filteredProducts.length === 0">
+        <div class="empty-card">
+            <div class="empty-icon">
+                <i-lucide [img]="Package" size="28"></i-lucide>
+            </div>
+            <p>Nenhum produto encontrado</p>
+        </div>
+      </div>
     </div>
   
     <!-- MODAL: registrar entrada -->

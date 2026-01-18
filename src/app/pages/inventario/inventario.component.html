@@ -1,1 +1,122 @@
-<p>inventario works!</p>
+<section class="page">
+
+    <div class="top-alert" *ngIf="errorMsg">
+        <div class="top-alert__content top-alert__content--error">
+            <i-lucide [img]="Alert"></i-lucide>
+            <span>{{ errorMsg }}</span>
+        </div>
+    </div>
+
+    <div class="top-alert" *ngIf="okMsg">
+        <div class="top-alert__content top-alert__content--ok">
+            <i-lucide [img]="Check"></i-lucide>
+            <span>{{ okMsg }}</span>
+        </div>
+    </div>
+
+    <header class="page-header">
+        <div class="title-row">
+            <div class="title-icon">
+                <i-lucide [img]="Clipboard" size="26"></i-lucide>
+            </div>
+
+            <div>
+                <h1>Inventário</h1>
+                <p *ngIf="step === 'select-category'">Selecione o setor para fazer a contagem</p>
+                <p *ngIf="step === 'count'">{{ selectedCategory }}</p>
+            </div>
+        </div>
+
+        <button *ngIf="step === 'count'" class="btn-outline" type="button" (click)="changeCategory()" >
+            <i-lucide [img]="ArrowLR" size="18"></i-lucide>
+            Trocar Setor
+        </button>
+    </header>
+
+    <div *ngIf="step === 'select-category'" class="category-grid" >
+        <button class="category-card" *ngFor="let c of categories" (click)="selectCategory(c.key)" type="button" >
+            <div class="category-icon" >
+                <i-lucide [img]="c.icon" size="22"></i-lucide>
+            </div>
+            <div class="category-label" >{{ c.label }}</div>
+        </button>
+    </div>
+
+    <div *ngIf="step === 'count'" >
+        <div class="toolbar" >
+            <div class="search-wrap" >
+                <i-lucide [img]="Search" size="18"></i-lucide>
+                <input class="search" type="text" placeholder="Buscar produto..." [(ngModel)]="search" />
+            </div>
+
+            <div class="date-card">
+                <i-lucide [img]="Calendar" size="18"></i-lucide>
+                <div class="date-info">
+                    <span class="label">Data do Inventário</span>
+                    <strong>{{ todayLabel }}</strong>
+                </div>
+            </div>
+
+            <div class="progress-card" >
+                <div class="progress-title">Progresso da contagem</div>
+                <div class="progress-meta">
+                    <span><b>{{ countedCount }}</b> de <b>{{ totalInCategory }}</b> itens</span>
+                    <span class="progress-pct">{{ progressPct }}%</span>
+                </div>
+            </div>
+        </div>
+
+        <p class="muted" *ngIf="loading">Carregando produtos...</p>
+
+        <div class="list" *ngIf="!loading && filteredProducts.length">
+            <div class="inv-row" *ngFor="let p of filteredProducts; trackBy: trackById">
+                <div class="left">
+                    <div class="thumb"></div>
+
+                    <div class="info">
+                        <div class="name">{{ p.name }}</div>
+
+                        <div class="sub">
+                            Estoque teórico: <b>{{ p.current_stock }} {{ p.unit }}</b>
+                            <span class="dot">•</span>
+                            Dif: <b>{{ diffLabel(p) }}</b>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right">
+                    <div class="qty-stepper">
+                        <button class="step-btn" type="button" (click)="dec(p)">
+                            <i-lucide [img]="Minus" size="18"></i-lucide>
+                        </button>
+
+                        <input class="qty-input" type="number" min="0" [(ngModel)]="counted[p.id]" placeholder="0" />
+
+                        <button class="step-btn" type="button" (click)="inc(p)">
+                            <i-lucide [img]="Plus" size="18"></i-lucide>
+                        </button>
+
+                        <span class="unit">{{ p.unit }}</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+       <div class="empty-state" *ngIf="!loading && filteredProducts.length === 0">
+            <div class="empty-card">
+                <div class="empty-icon">
+                    <i-lucide [img]="Package" size="28"></i-lucide>
+                </div>
+                <p>Nenhum produto neste setor</p>
+            </div>
+       </div>
+
+        <div class="sticky-footer">
+            <button class="btn-primary btn-primary--full" type="button" [disabled]="savingAll || countedCount === 0" (click)="finalizeInventory()">
+                {{ savingAll ? 'Finalizando...' : ('Finalizar Inventário (' + countedCount + ' itens)') }}
+            </button>
+        </div>
+
+    </div>
+</section>

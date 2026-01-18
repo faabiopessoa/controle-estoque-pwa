@@ -98,7 +98,7 @@ export class ProdutosComponent implements OnInit {
 
     this.form = {
       name: '',
-      category: 'Insumos',
+      category: 'Proteínas',
       unit: 'kg',
       min_stock: 0
     };
