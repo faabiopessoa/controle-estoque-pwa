@@ -26,7 +26,7 @@ export class LoginComponent {
 
   constructor(
     private supabase: SupabaseService,
-    private router: Router
+    private router: Router,
   ) {}
 
   async login(): Promise<void> {
@@ -52,5 +52,7 @@ export class LoginComponent {
     } finally {
       this.loading = false;
     }
+
   }
+
 }

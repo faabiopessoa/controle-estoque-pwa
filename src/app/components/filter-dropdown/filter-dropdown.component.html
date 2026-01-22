@@ -1,0 +1,29 @@
+<div class="dd" [class.dd--open]="open" [class.dd--disabled]="disabled">
+    <div class="dd-card" (click)="toggle()">
+      <div class="dd-left">
+        <span class="dd-label">{{ label }}:</span>
+
+        <span class="dd-value" [class.dd-value--placeholder]="!value">
+            {{ selectedLabel }}
+        </span>
+      </div>
+    
+      <i-lucide class="dd-chevron" [img]="ChevronDown"></i-lucide>
+    </div>
+  
+    <div class="dd-panel" *ngIf="open">
+      <button
+        type="button"
+        class="dd-item"
+        *ngFor="let o of options"
+        (click)="pick(o.value)"
+      >
+        <span class="dd-item__label">{{ o.label }}</span>
+  
+        <span class="dd-item__check" *ngIf="o.value === value">
+          <i-lucide [img]="Check"></i-lucide>
+        </span>
+      </button>
+    </div>
+</div>
+  

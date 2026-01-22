@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ProductsService, Product } from '../../services/products.service';
-import { LucideAngularModule, Package, Utensils, Wine, Recycle, AlertTriangle, Image, X, Beef, ArrowLeft, Search, PlusCircle  } from 'lucide-angular';
+import { LucideAngularModule, PackagePlus, Utensils, Wine, Recycle, AlertTriangle, Image, X, Beef, ArrowLeft, Search, PlusCircle  } from 'lucide-angular';
 import { MovementsService } from '../../services/movements.service';
+import { Subscription } from 'rxjs';
+import { BranchContextService } from '../../services/branch-context.service';
 
 type CategoryKey = 'Proteínas' | 'Insumos' | 'Bebidas' | 'Descartáveis';
 type Step = 'select-category' | 'select-product';
@@ -14,8 +16,8 @@ type Step = 'select-category' | 'select-product';
   templateUrl: './entrada.component.html',
   styleUrl: './entrada.component.scss'
 })
-export class EntradaComponent implements OnInit{
-  readonly Package = Package;
+export class EntradaComponent implements OnInit, OnDestroy{
+  readonly Package = PackagePlus;
   readonly Utensils = Utensils;
   readonly Wine = Wine;
   readonly Recycle = Recycle;
@@ -29,6 +31,8 @@ export class EntradaComponent implements OnInit{
 
   errorMsg = '';
   private errorTimer?: ReturnType<typeof setTimeout>;
+
+  private branchSub?: Subscription;
 
   loading = true;
   products: Product[] = [];
@@ -53,10 +57,18 @@ export class EntradaComponent implements OnInit{
     { key: 'Descartáveis', label: 'Descartáveis', icon: this.Recycle }
   ];
 
-  constructor(private productsService: ProductsService, private movementsService: MovementsService) {}
+  constructor(private productsService: ProductsService, private movementsService: MovementsService, private branchCtx: BranchContextService) {}
 
-  async ngOnInit() {
-      await this.loadProducts();
+  ngOnInit() {
+    this.branchSub = this.branchCtx.activeBranch$.subscribe(() => {
+      this.closeModal();
+      this.changeCategory();
+      this.loadProducts();
+    });
+  }
+
+  ngOnDestroy() {
+    this.branchSub?.unsubscribe();
   }
 
   private showError(message: string) {

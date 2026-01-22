@@ -1,8 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule, NgIf } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ProductsService, Product, ProductUnit } from '../../services/products.service';
 import { LucideAngularModule, Package, Utensils, Wine, Recycle, AlertTriangle, Image, X, Beef } from 'lucide-angular';
+import { Subscription } from 'rxjs';
+import { BranchContextService } from '../../services/branch-context.service';
 
 type CategoryKey = 'all' | 'Proteínas' |'Insumos' | 'Bebidas' | 'Descartáveis';
 
@@ -12,7 +14,7 @@ type CategoryKey = 'all' | 'Proteínas' |'Insumos' | 'Bebidas' | 'Descartáveis'
   templateUrl: './produtos.component.html',
   styleUrl: './produtos.component.scss'
 })
-export class ProdutosComponent implements OnInit {
+export class ProdutosComponent implements OnInit, OnDestroy {
   readonly Package = Package;
   readonly Utensils = Utensils;
   readonly Wine = Wine;
@@ -21,6 +23,8 @@ export class ProdutosComponent implements OnInit {
   readonly Image = Image;
   readonly X = X;
   readonly Beef = Beef;
+
+  private branchSub?: Subscription;
 
   loading = true;
   errorMsg = '';
@@ -49,10 +53,16 @@ export class ProdutosComponent implements OnInit {
     min_stock: 0
   };
 
-  constructor(private productsService: ProductsService) {}
+  constructor(private productsService: ProductsService, private branchCtx: BranchContextService) {}
 
-  async ngOnInit() {
-      await this.loadProducts();
+  ngOnInit() {
+    this.branchSub = this.branchCtx.activeBranch$.subscribe(() => {
+      this.loadProducts();
+    });
+  }
+
+  ngOnDestroy() {
+    this.branchSub?.unsubscribe();
   }
 
   async loadProducts() {

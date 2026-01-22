@@ -9,6 +9,13 @@
             </button>
         </div>
 
+        <app-branch-selector 
+            *ngIf="canSwitchBranch" 
+            [branches]="branches" 
+            [activeBranchId]="activeBranchId"
+            (branchChange)="onBranchChange($event)"
+        ></app-branch-selector>
+
         <nav class="menu">
             <a routerLink="/dashboard" routerLinkActive="active" (click)="onNavClick()">
                 <i-lucide [img]="Dashboard" size="22px"></i-lucide>

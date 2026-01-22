@@ -1,0 +1,28 @@
+<div class="branch-card">
+    <div class="branch-card__label">Unidade</div>
+  
+    <button
+      type="button"
+      class="branch-trigger"
+      [class.disabled]="branches.length <= 1"
+      [attr.aria-expanded]="open"
+      (click)="toggle()"
+    >
+      <span class="branch-trigger__text">{{ activeBranchName }}</span>
+      <span class="branch-trigger__chev" [class.open]="open">▾</span>
+    </button>
+  
+    <div class="branch-menu" *ngIf="open">
+      <button
+        type="button"
+        class="branch-item"
+        *ngFor="let b of branches"
+        [class.active]="b.id === activeBranchId"
+        (click)="selectBranch(b.id)"
+      >
+        <span class="branch-item__name">{{ b.name }}</span>
+        <span class="branch-item__tag" *ngIf="b.id === activeBranchId">Ativa</span>
+      </button>
+    </div>
+  </div>
+  

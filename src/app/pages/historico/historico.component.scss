@@ -1,0 +1,362 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.page-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.title-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--brand-weak);
+    border: 1px solid rgba(47,109,47,0.15);
+}
+
+h1 {
+    margin: 0;
+}
+
+.count-under {
+    margin-left: 2px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.toolbar {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr 220px 220px 220px;
+    gap: 12px;
+    align-items: stretch;
+}
+
+.search-wrap {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-family: var(--font-text);
+    font-size: 14px;
+}
+
+.range-label {
+    width: 100%;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    margin: 6px 0 2px;
+}
+
+/* Estados */
+.error {
+    background: var(--danger-soft);
+    border: 1px solid var(--danger-border);
+    color: var(--danger);
+    padding: 10px 12px;
+    border-radius: 14px;
+}
+
+.loading {
+    color: var(--muted);
+    padding: 8px 2px;
+}
+
+.empty-state {
+    margin-top: 6px;
+}
+
+.empty-card {
+    background: #fff;
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+    padding: 28px 16px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    color: var(--muted);
+    text-align: center;
+}
+
+.empty-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+
+    display: grid;
+    place-items: center;
+
+    background: #f2f4f7;
+    color: var(--muted);
+}
+
+.empty-card p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Lista */
+.list {
+    display: grid;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.row {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: var(--shadow);
+
+    display: grid;
+    grid-template-columns: 62px 1fr auto;
+    align-items: center;
+    gap: 14px;
+}
+
+.left-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.row__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 16px;
+    background: var(--brand-weak);
+    border: 1px solid rgba(47,109,47,0.15);
+    display: grid;
+    place-items: center;
+    color: var(--brand);
+}
+
+.type-under {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--brand);
+    background: rgba(47,109,47,0.10);
+    border: 1px solid rgba(47,109,47,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    line-height: 1;
+    text-align: center;
+    max-width: 74px;
+}
+
+.mid-col {
+    min-width: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+}
+
+.name {
+    font-weight: 700;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+    font-size: 16px;
+}
+
+.subline {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    background: rgba(47,109,47,0.10);
+    border: 1px solid rgba(47,109,47,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.qty-block {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    flex: 0 0 auto;
+}
+
+.qty {
+    font-weight: 900;
+    color: var(--brand);
+    letter-spacing: -0.2px;
+    font-size: 14px;
+}
+
+.unit {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 12px;
+    margin-left: 2px;
+}
+
+.right-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.meta-line {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.cat-pill {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    background: transparent;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(16,24,40,0.45);
+    display: grid;
+    place-items: center;
+    z-index: 1300;
+    padding: 18px;
+}
+
+.modal {
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--text);
+    padding: 14px;
+}
+
+.modal-title {
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.date-field {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.date-field label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.date-field input {
+    border: none;
+    outline: none;
+    font-family: var(--font-text);
+    font-weight: 800;
+    background: transparent;
+}
+
+.btn-primary {
+    background: var(--brand);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-weight: 800;
+    font-family: var(--font-text);
+    cursor: pointer;
+}
+
+.btn-primary:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.btn-primary--full {
+    width: 100%;
+    height: 45px;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-weight: 900;
+}
+
+@media (max-width: 1024px) {
+    .toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .search-wrap {
+        min-height: 44px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    .row {
+        align-items: flex-start;
+    }
+
+    .row__meta{
+        white-space: normal;
+        align-items: flex-end;
+    }
+
+    .meta {
+        grid-template-columns: 1fr;
+    }
+}

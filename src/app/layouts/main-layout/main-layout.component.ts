@@ -3,10 +3,13 @@ import { RouterOutlet, RouterLinkActive, RouterLink, Router, NavigationEnd } fro
 import { LucideAngularModule, X, Menu, LogOut, LayoutDashboard, PackagePlus, ClipboardList, Package, History, BellRing } from 'lucide-angular';
 import { NgIf } from '@angular/common';
 import { filter } from 'rxjs';
+import { BranchSelectorComponent } from '../../components/branch-selector/branch-selector.component';
+import { SessionContextService, Branch } from '../../services/session-context.service';
+import { BranchContextService } from '../../services/branch-context.service';
 
 @Component({
   selector: 'app-main-layout',
-  imports: [RouterOutlet, RouterLinkActive, RouterLink, LucideAngularModule, NgIf],
+  imports: [RouterOutlet, RouterLinkActive, RouterLink, LucideAngularModule, NgIf, BranchSelectorComponent],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.scss'
 })
@@ -26,12 +29,35 @@ export class MainLayoutComponent {
   pageTitle = 'Dashboard';
   pageSubtitle = 'Visão geral do estoque';
 
-  constructor(private router: Router) {
+  constructor(private router: Router, private sessionContext: SessionContextService, private branchContext: BranchContextService) {
     this.router.events
       .pipe(filter((e) => e instanceof NavigationEnd))
       .subscribe(() => this.setTitleByRoute(this.router.url));
 
     this.setTitleByRoute(this.router.url);
+
+    this.sessionContext.ctx$.subscribe(ctx => {
+      if (ctx) this.branchContext.init();
+      else this.branchContext.clear();
+    });
+  }
+
+  get canSwitchBranch(): boolean {
+    return this.sessionContext.canSwitchBranch();
+  }
+
+  get branches(): Branch[] {
+    return this.sessionContext.ctx?.branches ?? [];
+  }
+
+  get activeBranchId(): string | null {
+    return this.branchContext.activeBranch?.id ?? null;
+  }
+
+  onBranchChange(branchId: string) {
+    const b = this.branches.find(x => x.id === branchId);
+    if (!b) return;
+    this.branchContext.setActiveBranch(b, true);
   }
 
   openSidebar(){

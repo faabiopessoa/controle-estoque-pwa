@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { SessionContextService } from './services/session-context.service';
 
 @Component({
   selector: 'app-root',
@@ -7,5 +8,10 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
+  constructor(private sessionContext: SessionContextService) {}
+
+  async ngOnInit() {
+      await this.sessionContext.load().catch(() => {});
+  }
 }

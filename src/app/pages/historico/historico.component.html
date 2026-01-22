@@ -1,0 +1,129 @@
+<div class="page">
+    <div class="page-header">
+      <div>
+        <div class="title-row">
+          <div class="title-icon">
+            <i-lucide [img]="History"></i-lucide>
+          </div>
+  
+          <div>
+            <h1>Histórico</h1>
+
+            <div class="count-under" *ngIf="!loading && !errorMsg" >
+              {{ filteredRows.length }} registros
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar" *ngIf="!loading && !errorMsg">
+        <div class="search-wrap">
+          <i-lucide [img]="Search"></i-lucide>
+          <input class="search" type="text" placeholder="Buscar por produto..." [(ngModel)]="filters.q" />
+        </div>
+
+        <app-filter-dropdown
+          label="Categoria"
+          [options]="categoryDropdown"
+          [value]="filters.category"
+          (valueChange)="setCategory($event)"
+        ></app-filter-dropdown>
+
+        <app-filter-dropdown
+          label="Usuário"
+          [options]="userDropdown"
+          [value]="filters.user"
+          (valueChange)="setUser($event)"
+        ></app-filter-dropdown>
+
+        <app-filter-dropdown
+          label="Período"
+          [options]="presetDropdown"
+          [value]="filters.preset"
+          (valueChange)="setPreset($event)"
+        ></app-filter-dropdown>
+      </div>
+
+      <div class="range-label" >
+        {{ rangeLabel }}
+      </div>
+    </div>
+  
+    <div class="error" *ngIf="errorMsg">{{ errorMsg }}</div>
+    <div class="loading" *ngIf="loading">Carregando...</div>
+  
+    <div class="empty-state" *ngIf="!loading && !errorMsg && filteredRows.length === 0">
+      <div class="empty-card">
+        <div class="empty-icon">
+          <i-lucide [img]="History"></i-lucide>
+        </div>
+        <p>Nenhuma movimentação nesta unidade.</p>
+      </div>
+    </div>
+  
+    <div class="list" *ngIf="!loading && !errorMsg && filteredRows.length > 0">
+      <div class="row" *ngFor="let r of filteredRows">
+
+        <div class="left-col">
+            <div class="row__icon">
+              <i-lucide [img]="getIcon(r.movement_type)"></i-lucide>
+            </div>
+
+            <div class="type-under">
+              {{ getTypeLabel(r.movement_type) }}
+            </div>
+        </div>
+
+        <div class="mid-col">
+            <div class="name">
+              {{ r.product?.name }}
+            </div>
+
+            <div class="subline">
+              <div class="qty-block">
+                <span class="qty">{{ r.quantity }}</span>
+                <span class="unit">{{ r.product?.unit }}</span>
+              </div>
+            </div>
+
+            <!-- <div class="note" *ngIf="r.note">
+              OBS: {{ r.note }}
+            </div> -->
+        </div>
+
+        <div class="right-col">
+            <div class="meta-line">
+              {{ r.created_by_name.toUpperCase() }} • {{ r.created_at | date: 'dd/MM HH:mm' }}
+            </div>
+
+            <div class="cat-pill" *ngIf="r.product?.category">
+              {{ r.product?.category }}
+            </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="modal-overlay" *ngIf="dateModalOpen" (click)="closeDateModal()">
+      <div class="modal" (click)="$event.stopPropagation()">
+        <div class="modal-title">Selecionar período</div>
+
+        <div class="modal-grid">
+          <div class="date-field">
+            <label>De</label>
+            <input type="date" [(ngModel)]="filters.from" />
+          </div>
+
+          <div class="date-field">
+            <label>Até</label>
+            <input type="date" [(ngModel)]="filters.to" />
+          </div>
+        </div>
+
+        <button class="btn-primary btn-primary--full" (click)="applyCustomRange()">
+          Aplicar
+        </button>
+      </div>
+    </div>
+  </div>
+  
