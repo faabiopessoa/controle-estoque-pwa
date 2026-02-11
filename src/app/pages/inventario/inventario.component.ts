@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ProductsService, Product } from '../../services/products.service';
 import { MovementsService } from '../../services/movements.service';
 import { LucideAngularModule, Beef, Utensils, Wine, Recycle, AlertTriangle, CheckCircle2, ClipboardList, ArrowLeftRight, Search, MinusCircle, PlusCircle, Package, CalendarRange } from 'lucide-angular';
+import { BranchContextService } from '../../services/branch-context.service';
+import { Subscription } from 'rxjs';
 
 type CategoryKey = 'Proteínas' | 'Insumos' | 'Bebidas' | 'Descartáveis';
 type Step = 'select-category' | 'count';
@@ -14,7 +16,7 @@ type Step = 'select-category' | 'count';
   templateUrl: './inventario.component.html',
   styleUrl: './inventario.component.scss'
 })
-export class InventarioComponent implements OnInit {
+export class InventarioComponent implements OnInit, OnDestroy {
   readonly Utensils = Utensils;
   readonly Wine = Wine;
   readonly Recycle = Recycle;
@@ -57,10 +59,24 @@ export class InventarioComponent implements OnInit {
     month: 'long'
   }).format(new Date());
 
-  constructor(private productsService: ProductsService,private movementsService: MovementsService) {}
+  private branchSub?: Subscription;
+
+  constructor(private productsService: ProductsService,private movementsService: MovementsService, private branchCtx: BranchContextService) {}
 
   async ngOnInit() {
+    this.branchSub = this.branchCtx.activeBranch$.subscribe(() => {
+      this.step = 'select-category';
+      this.selectedCategory = null;
+      this.search = '';
+      this.counted = {};
+      this.loadProducts();
+    })
+
     await this.loadProducts();
+  }
+
+  ngOnDestroy() {
+    this.branchSub?.unsubscribe();
   }
 
   private toast(type: 'error' | 'ok', msg: string) {

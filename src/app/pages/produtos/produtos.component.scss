@@ -429,10 +429,37 @@ h1 {
 }
   
 .actions {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr 52px;
     gap: 8px;
 }
   
+.btn-wide {
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 14px;
+    font-weight: 600;
+}
+
+.btn-danger-icon{
+    height: 46px;
+    width: 52px;
+    border-radius: 14px;
+    border: 1px solid rgba(240,68,56,0.35);
+    background: rgba(240,68,56,0.08);
+    color: var(--danger);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.btn-danger-icon:hover {
+    background: rgba(240,68,56,0.12);
+}
+
   /* States */
 .muted {
     color: var(--muted);
@@ -499,11 +526,19 @@ h1 {
     }
   
     .actions {
-      width: 100%;
+      grid-template-columns: 1fr 1fr 46px;
     }
   
     .btn-outline {
       flex: 1;
+    }
+
+    .btn-wide, .btn-danger-icon{
+        height: 44px;
+    }
+
+    .btn-danger-icon {
+        width: 46px;
     }
 }
   

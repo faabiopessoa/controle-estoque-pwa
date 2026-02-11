@@ -1,52 +1,157 @@
-<section class="page">
-    <header class="page-header">
-      <div class="titles">
+<div class="page">
+  <!-- Header -->
+  <div class="page-header">
+    <div class="title-row">
+      <div class="title-icon">
+        <i-lucide [img]="IconTitle"></i-lucide>
+      </div>
+
+      <div>
         <h1>Dashboard</h1>
-        <p>Visão rápida do estoque hoje</p>
-      </div>
-  
-      <div class="quick-actions">
-        <button class="btn" (click)="goTo('/entrada')">+ Entrada</button>
-        <button class="btn" (click)="goTo('/inventario')">Inventário</button>
-        <button class="btn btn-primary" (click)="goTo('/compras')">Sugestão de compras</button>
-      </div>
-    </header>
-  
-    <!-- Métricas -->
-    <div class="grid metrics">
-      <app-metric-card
-        *ngFor="let m of metrics"
-        [title]="m.title"
-        [value]="m.value"
-        [subtitle]="m.subtitle"
-        [variant]="m.variant">
-      </app-metric-card>
-    </div>
-  
-    <div class="grid lists">
-      <!-- Top críticos -->
-      <div class="panel">
-        <div class="panel-head">
-          <h2>Top críticos</h2>
-          <a class="link" href="/alertas">Ver todos →</a>
-        </div>
-  
-        <div class="panel-body">
-          <app-item-row *ngFor="let item of criticalItems" [item]="item"></app-item-row>
-        </div>
-      </div>
-  
-      <!-- Sugestão de compras -->
-      <div class="panel">
-        <div class="panel-head">
-          <h2>Sugestão de compras</h2>
-          <a class="link" href="/compras">Ver todos →</a>
-        </div>
-  
-        <div class="panel-body">
-          <app-item-row *ngFor="let item of shoppingSuggestions" [item]="item"></app-item-row>
-        </div>
+        <p>Visão geral do estoque</p>
       </div>
     </div>
-  </section>
-  
+  </div>
+
+  <div class="error" *ngIf="errorMsg">{{ errorMsg }}</div>
+  <div class="loading" *ngIf="loading">Carregando...</div>
+
+  <ng-container *ngIf="!loading && !errorMsg && kpis as k">
+    <!-- Alertas -->
+    <div class="section">
+      <div class="section-title">Alertas</div>
+
+      <div class="kpi-grid">
+        <button class="kpi kpi--danger" type="button" (click)="goProductsFilter('critical')">
+          <div class="kpi-icon">
+            <i-lucide [img]="IconAlert"></i-lucide>
+          </div>
+          <div class="kpi-main">
+            <div class="kpi-value">{{ k.critical }}</div>
+            <div class="kpi-label">Crítico</div>
+            <div class="kpi-sub">≤ 3 un</div>
+          </div>
+          <i-lucide class="kpi-go" [img]="IconGo"></i-lucide>
+        </button>
+
+        <button class="kpi kpi--warn" type="button" (click)="goProductsFilter('attention')">
+          <div class="kpi-icon">
+            <i-lucide [img]="IconAlert"></i-lucide>
+          </div>
+          <div class="kpi-main">
+            <div class="kpi-value">{{ k.attention }}</div>
+            <div class="kpi-label">Atenção</div>
+            <div class="kpi-sub">4–8 un</div>
+          </div>
+          <i-lucide class="kpi-go" [img]="IconGo"></i-lucide>
+        </button>
+
+        <button class="kpi kpi--zero" type="button" (click)="goProductsFilter('zero')">
+          <div class="kpi-icon">
+            <i-lucide [img]="IconZero"></i-lucide>
+          </div>
+          <div class="kpi-main">
+            <div class="kpi-value">{{ k.zeroStock }}</div>
+            <div class="kpi-label">Zerados</div>
+            <div class="kpi-sub">0 em estoque</div>
+          </div>
+          <i-lucide class="kpi-go" [img]="IconGo"></i-lucide>
+        </button>
+      </div>
+    </div>
+
+    <!-- Atalhos (igual sua referência) -->
+    <div class="shortcuts">
+      <button class="shortcut sc--green" type="button" (click)="go('/entrada')">
+        <div class="sc-icon">
+          <i-lucide [img]="IconEntrada"></i-lucide>
+        </div>
+        <div class="sc-text">
+          <div class="sc-title">Entrada de Mercadorias</div>
+          <div class="sc-sub">Registrar nova entrada</div>
+        </div>
+        <i-lucide class="sc-go" [img]="IconGo"></i-lucide>
+      </button>
+
+      <button class="shortcut sc--blue" type="button" (click)="go('/inventario')">
+        <div class="sc-icon">
+          <i-lucide [img]="IconInventario"></i-lucide>
+        </div>
+        <div class="sc-text">
+          <div class="sc-title">Fazer Inventário</div>
+          <div class="sc-sub">Contagem e ajustes</div>
+        </div>
+        <i-lucide class="sc-go" [img]="IconGo"></i-lucide>
+      </button>
+
+      <button class="shortcut sc--purple" type="button" (click)="go('/historico')">
+        <div class="sc-icon">
+          <i-lucide [img]="IconHistorico"></i-lucide>
+        </div>
+        <div class="sc-text">
+          <div class="sc-title">Histórico</div>
+          <div class="sc-sub">Movimentações e auditoria</div>
+        </div>
+        <i-lucide class="sc-go" [img]="IconGo"></i-lucide>
+      </button>
+    </div>
+
+    <!-- Resumo -->
+    <div class="section">
+      <div class="section-title">Resumo</div>
+
+      <div class="kpi-grid kpi-grid--small">
+        <button class="kpi" type="button" (click)="go('/produtos')">
+          <div class="kpi-icon">
+            <i-lucide [img]="IconProducts"></i-lucide>
+          </div>
+          <div class="kpi-main">
+            <div class="kpi-value">{{ k.activeProducts }}</div>
+            <div class="kpi-label">Produtos ativos</div>
+            <div class="kpi-sub">nesta unidade</div>
+          </div>
+          <i-lucide class="kpi-go" [img]="IconGo"></i-lucide>
+        </button>
+
+        <button class="kpi" type="button" (click)="go('/produtos')">
+          <div class="kpi-icon">
+            <i-lucide [img]="IconCategories"></i-lucide>
+          </div>
+          <div class="kpi-main">
+            <div class="kpi-value">{{ k.categories }}</div>
+            <div class="kpi-label">Categorias</div>
+            <div class="kpi-sub">organização</div>
+          </div>
+          <i-lucide class="kpi-go" [img]="IconGo"></i-lucide>
+        </button>
+      </div>
+    </div>
+
+    <!-- Recentes -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-title">Últimas movimentações</div>
+        <button class="link" type="button" (click)="go('/historico')">Ver tudo</button>
+      </div>
+
+      <div class="recent-empty" *ngIf="recent.length === 0">
+        Nenhuma movimentação nesta unidade.
+      </div>
+
+      <div class="recent-list" *ngIf="recent.length > 0">
+        <div class="recent-row" *ngFor="let r of recent">
+          <div class="recent-left">
+            <div class="badge">{{ getTypeLabel(r.movement_type) }}</div>
+            <div class="recent-name">{{ r.product?.name ?? 'Produto' }}</div>
+            <div class="recent-sub" *ngIf="r.note">Obs.: {{ r.note }}</div>
+          </div>
+
+          <div class="recent-right">
+            <div class="recent-qty">{{ r.quantity }} <span class="muted">{{ r.product?.unit }}</span></div>
+            <div class="recent-meta">{{ formatMeta(r) }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>

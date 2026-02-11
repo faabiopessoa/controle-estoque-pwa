@@ -31,7 +31,7 @@
 >
     <div class="modal-card" role="dialog" aria-modal="true">
         <div class="modal-header">
-        <h2>Novo Produto</h2>
+        <h2>{{ modalTitle }}</h2>
 
         <button class="icon-btn" type="button" (click)="closeForm()">
             <i-lucide [img]="X" size="18"></i-lucide>
@@ -81,7 +81,7 @@
         </button>
 
         <button class="btn-primary" type="button" [disabled]="saving" (click)="save()">
-            {{ saving ? 'Salvando...' : 'Salvar' }}
+            {{ modalCta }}
         </button>
         </div>
     </div>
@@ -136,8 +136,20 @@
                 </div>
 
                 <div class="actions">
-                    <button class="btn-outline" (click)="editProduct(p)">Editar</button>
-                    <button class="btn-outline" (click)="openHistory(p)">Histórico</button>
+                    <button class="btn-outline btn-wide" type="button" (click)="editProduct(p)">
+                        <i-lucide [img]="Pencil" size="18"></i-lucide>
+                        <span>Editar</span>
+                    </button>
+
+
+                    <button class="btn-outline btn-wide" type="button" (click)="openHistory(p)">
+                        <i-lucide [img]="History" size="18"></i-lucide>
+                        <span>Histórico</span>
+                    </button>
+
+                    <button class="btn-danger-icon" type="button" (click)="deleteProduct(p)" aria-label="Excluir">
+                        <i-lucide [img]="Trash" size="18"></i-lucide>
+                    </button>
                 </div>
             </div>
         </div>

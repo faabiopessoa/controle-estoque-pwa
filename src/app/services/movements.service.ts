@@ -24,7 +24,9 @@ export class MovementsService {
     note?: string;
   }) {
     const qty = Number(payload.quantity);
-    if (!Number.isFinite(qty) || qty <= 0){
+    const isAdjust = payload.movement_type === 'adjust';
+
+    if (!Number.isFinite(qty) || (isAdjust ? qty < 0 : qty <= 0)){
       throw new Error('Quantidade inválida');
     }
 

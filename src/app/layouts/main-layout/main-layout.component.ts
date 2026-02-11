@@ -6,6 +6,7 @@ import { filter } from 'rxjs';
 import { BranchSelectorComponent } from '../../components/branch-selector/branch-selector.component';
 import { SessionContextService, Branch } from '../../services/session-context.service';
 import { BranchContextService } from '../../services/branch-context.service';
+import { SupabaseService } from '../../services/supabase.service';
 
 @Component({
   selector: 'app-main-layout',
@@ -29,7 +30,12 @@ export class MainLayoutComponent {
   pageTitle = 'Dashboard';
   pageSubtitle = 'Visão geral do estoque';
 
-  constructor(private router: Router, private sessionContext: SessionContextService, private branchContext: BranchContextService) {
+  constructor(
+    private router: Router,
+    private sessionContext: SessionContextService, 
+    private branchContext: BranchContextService,
+    private supabaseService: SupabaseService
+  )  {
     this.router.events
       .pipe(filter((e) => e instanceof NavigationEnd))
       .subscribe(() => this.setTitleByRoute(this.router.url));
@@ -72,8 +78,10 @@ export class MainLayoutComponent {
     if (window.innerWidth <= 1024) this.sidebarOpen = false;
   }
 
-  logout() {
-    this.router.navigateByUrl('/login');
+  async logout() {
+    await this.supabaseService.signOut();
+    this.sessionContext.clear();
+    await this.router.navigateByUrl('/login');
   }
 
   private setTitleByRoute(url: string) {

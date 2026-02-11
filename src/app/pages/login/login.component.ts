@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { SupabaseService } from '../../services/supabase.service';
 import { LucideAngularModule, UserIcon, LockIcon, LogInIcon, AlertCircleIcon } from 'lucide-angular';
 import { CommonModule } from '@angular/common';
+import { SessionContextService } from '../../services/session-context.service';
 
 @Component({
   selector: 'app-login',
@@ -27,6 +28,7 @@ export class LoginComponent {
   constructor(
     private supabase: SupabaseService,
     private router: Router,
+    private sessionContext: SessionContextService,
   ) {}
 
   async login(): Promise<void> {
@@ -45,6 +47,8 @@ export class LoginComponent {
 
         return;
       }
+
+      await this.sessionContext.load();
 
       await this.router.navigateByUrl('/dashboard');
     } catch {
